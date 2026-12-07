@@ -133,4 +133,11 @@ class FileWalkerTest {
         assertFalse(isImageFile(".png.txt"))
         assertFalse(isImageFile(""))
     }
+
+    @Test fun `whatsapp sticker folders are excluded, other whatsapp media is not`() {
+        file("Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Stickers/STK-1.webp")
+        file("x/WhatsApp Backup Excluded Stickers/h.webp")
+        file("Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Images/IMG-1.jpg")
+        assertEquals(setOf("Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Images/IMG-1.jpg"), scanWalk())
+    }
 }

@@ -18,11 +18,17 @@ fun isImageFile(name: String): Boolean {
 val EXCLUDED_DIR_NAMES = setOf(".thumbnails")
 
 /**
- * Folders the scanner never enters: thumbnail caches anywhere, and Android/data + Android/obb under [root]
+ * WhatsApp sticker caches: hash-named files, many of them animated stickers stored as ZIP archives that show up as
+ * black/blank images. WhatsApp rebuilds them by itself, so they are never worth reviewing.
+ */
+val EXCLUDED_STICKER_DIRS = setOf("whatsapp stickers", "whatsapp backup excluded stickers")
+
+/**
+ * Folders the scanner never enters: thumbnail caches and WhatsApp sticker caches anywhere, and Android/data + Android/obb under [root]
  * (not readable even with all-files access).
  */
 fun shouldSkipDir(dir: File, root: File): Boolean {
-    if (dir.name.lowercase() in EXCLUDED_DIR_NAMES) return true
+    if (dir.name.lowercase() in EXCLUDED_DIR_NAMES || dir.name.lowercase() in EXCLUDED_STICKER_DIRS) return true
     val androidDir = File(root, "Android")
     return dir.parentFile == androidDir && (dir.name == "data" || dir.name == "obb")
 }
