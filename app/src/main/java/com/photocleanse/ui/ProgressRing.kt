@@ -37,11 +37,16 @@ fun progressPercent(done: Int, remaining: Int): Int {
 
 private val RingColors = listOf(Color(0xFF14B8A6), Color(0xFF4F46E5), Color(0xFF14B8A6))
 
-/** Filling circle in the app-icon colours, with the percentage in the middle. */
+/**
+ * Filling circle in the app-icon colours with the cleaned percentage in the middle. A green arc on top of it,
+ * from the same start, shows how much of the whole library is already [filed] (sorted into the photos folder).
+ */
 @Composable
-fun ProgressRing(done: Int, remaining: Int, modifier: Modifier = Modifier, diameter: Dp = 112.dp) {
+fun ProgressRing(done: Int, remaining: Int, filed: Int, modifier: Modifier = Modifier, diameter: Dp = 112.dp) {
     val target = progressFraction(done, remaining)
     val sweep by animateFloatAsState(target, tween(700), label = "ring")
+    val filedFraction = progressFraction(filed, (done + remaining - filed).coerceAtLeast(0))
+    val filedSweep by animateFloatAsState(filedFraction.coerceAtMost(target), tween(700), label = "ringFiled")
     val track = MaterialTheme.colorScheme.surfaceVariant
     Box(modifier.size(diameter), contentAlignment = Alignment.Center) {
         Canvas(Modifier.size(diameter)) {
@@ -56,10 +61,20 @@ fun ProgressRing(done: Int, remaining: Int, modifier: Modifier = Modifier, diame
                     topLeft = Offset(inset, inset), size = arcSize, style = stroke,
                 )
             }
+            if (filedSweep > 0f) {
+                drawArc(
+                    color = Green, startAngle = -90f, sweepAngle = 360f * filedSweep, useCenter = false,
+                    topLeft = Offset(inset, inset), size = arcSize, style = stroke,
+                )
+            }
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text("${progressPercent(done, remaining)}%", style = MaterialTheme.typography.headlineSmall)
             Text("cleaned", style = MaterialTheme.typography.labelSmall)
+            Text(
+                "${progressPercent(filed, (done + remaining - filed).coerceAtLeast(0))}% sorted",
+                style = MaterialTheme.typography.labelSmall, color = Green,
+            )
         }
     }
 }

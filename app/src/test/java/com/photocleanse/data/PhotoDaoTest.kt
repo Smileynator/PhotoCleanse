@@ -90,6 +90,7 @@ class PhotoDaoTest {
         assertEquals(0, dao.nextFileBatch(1, 30).size)
         assertEquals(listOf("/new"), dao.nextBatch(1, 30).map { it.path })
         assertEquals(1, dao.counts().first().done) // filed counts as done
+        assertEquals(1, dao.counts().first().filed)
         dao.resetStatuses() // filed photos stay filed
         assertEquals(0, dao.nextFileBatch(1, 30).size)
     }

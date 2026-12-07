@@ -97,9 +97,10 @@ fun StartScreen(vm: MainViewModel, onRescan: () -> Unit) {
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-                    ProgressRing(done = counts.done, remaining = counts.remaining)
+                    ProgressRing(done = counts.done, remaining = counts.remaining, filed = counts.filed)
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text("${fmt(counts.done)} cleaned", style = MaterialTheme.typography.titleLarge)
+                        Text("${fmt(counts.filed)} sorted", style = MaterialTheme.typography.titleMedium, color = Green)
                         Text("${fmt(counts.remaining)} to go", style = MaterialTheme.typography.titleMedium)
                         Text("${fmt(counts.total)} photos indexed", style = MaterialTheme.typography.bodySmall)
                     }

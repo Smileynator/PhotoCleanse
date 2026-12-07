@@ -89,6 +89,8 @@ data class Counts(
     val done: Int,
     val remaining: Int,
     @ColumnInfo(name = "hiddenRemaining") val hiddenRemaining: Int,
+    /** Photos already moved into the photos folder; a subset of [done]. */
+    val filed: Int = 0,
 )
 
 data class DupRow(
@@ -150,7 +152,8 @@ abstract class PhotoDao {
         "SELECT COUNT(*) AS total, " +
             "COALESCE(SUM(status >= 1), 0) AS done, " +
             "COALESCE(SUM(status = 0), 0) AS remaining, " +
-            "COALESCE(SUM(status = 0 AND hidden = 1), 0) AS hiddenRemaining " +
+            "COALESCE(SUM(status = 0 AND hidden = 1), 0) AS hiddenRemaining, " +
+            "COALESCE(SUM(status = 2), 0) AS filed " +
             "FROM photos",
     )
     abstract fun counts(): Flow<Counts>
